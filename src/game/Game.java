@@ -164,6 +164,9 @@ public class Game {
             } else {
                 String randomisedComputerAction = String.valueOf(random.nextInt(1, 3));
                 computerCooldown = act(randomisedComputerAction, computerCharacter, playerCharacter, computerCooldown, true);
+                if (gameEnd) {
+                    break;
+                }
             }
         }
 
