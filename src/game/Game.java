@@ -159,6 +159,13 @@ public class Game {
     }
 
     public int act(String chosenAction, Character attackingCharacter, Character defendingCharacter, int attackerCooldown) {
+        int sleepTime;
+        if (attackerCooldown > 0) {
+            sleepTime = 10_000;
+        } else {
+            sleepTime = 5000;
+        }
+
         if (chosenAction.equals("1")) {
             int damageByPlayer = attackingCharacter.giveDamage();
             System.out.println(attackingCharacter.getName() + " (" +
@@ -205,6 +212,12 @@ public class Game {
 
         if (defendingCharacter.getHp() == 0) {
             gameEnd = true;
+        }
+
+        try {
+            Thread.sleep(sleepTime);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
         }
 
         return attackerCooldown;
