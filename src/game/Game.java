@@ -79,7 +79,7 @@ public class Game {
                 "\nThe computer's character: " +
                 computerCharacter.getCharacterType().toString().toLowerCase());
         try {
-            Thread.sleep(2000);
+            Thread.sleep(3000);
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }
@@ -87,7 +87,7 @@ public class Game {
                 "Then they will get to choose one additional\naction before their turn ends.\n");
         System.out.println("Let's begin the battle!\n");
         try {
-            Thread.sleep(6000);
+            Thread.sleep(7500);
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }
