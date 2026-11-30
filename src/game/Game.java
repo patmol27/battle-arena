@@ -96,6 +96,11 @@ public class Game {
         System.out.println("\nEach character will start each turn by attacking.\n" +
                 "Then they will get to choose one additional\naction before their turn ends.\n");
         System.out.println("Let's begin the battle!\n");
+        try {
+            Thread.sleep(5000);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
 
         while (true) {
             System.out.println(playerCharacter.getName() + "'s turn!\n");
