@@ -10,7 +10,7 @@ public class Warrior extends Character {
     private boolean canUseShield = true;
 
     public Warrior(String name) {
-        super(MAXIMUM_HP, name, MINIMUM_DAMAGE, MAXIMUM_DAMAGE);
+        super(MAXIMUM_HP, name, MINIMUM_DAMAGE, MAXIMUM_DAMAGE, 0);
     }
 
     public void useShield () {

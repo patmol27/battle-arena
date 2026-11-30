@@ -12,7 +12,7 @@ public class Rogue extends Character{
 
     public Rogue(String name) {
 
-        super(MAXIMUM_HP, name,MINIMUM_DAMAGE,MAXIMUM_DAMAGE);
+        super(MAXIMUM_HP, name,MINIMUM_DAMAGE,MAXIMUM_DAMAGE, 0);
     }
     private Random random = new Random();
     

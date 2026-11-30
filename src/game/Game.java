@@ -5,8 +5,6 @@ import java.util.*;
 public class Game {
     private Scanner scanner = new Scanner(System.in);
     private Random random = new Random();
-    private int playerCooldown = 0;
-    private int computerCooldown = 0;
     private boolean gameEnd = false;
 
     public Character setUpPlayerCharacter() {
@@ -99,13 +97,13 @@ public class Game {
             System.out.println(playerCharacter.getName() + "'s turn!");
             System.out.println("--------------------\n");
 
-            playerCooldown = act("1", playerCharacter, computerCharacter, playerCooldown, false);
+            act("1", playerCharacter, computerCharacter, false);
             if (gameEnd) {
                 break;
             }
 
-            if (playerCooldown > 0) {
-                playerCooldown = blockSpecialAbility(playerCooldown, playerCharacter, computerCharacter);
+            if (playerCharacter.getCooldown() > 0) {
+                blockSpecialAbility(playerCharacter, computerCharacter);
                 if (gameEnd) {
                     break;
                 }
@@ -117,7 +115,7 @@ public class Game {
                     System.out.println("");
 
                     if (chosenPlayerAction.equals("1") || chosenPlayerAction.equals("2")) {
-                        playerCooldown = act(chosenPlayerAction, playerCharacter, computerCharacter, playerCooldown, true);
+                        act(chosenPlayerAction, playerCharacter, computerCharacter, true);
                         break;
                     } else {
                         System.out.println("You didn't pick a valid action! Try again.");
@@ -132,19 +130,19 @@ public class Game {
             System.out.println(computerCharacter.getName() + "'s turn!");
             System.out.println("--------------------\n");
 
-            computerCooldown = act("1", computerCharacter, playerCharacter, computerCooldown, false);
+            act("1", computerCharacter, playerCharacter, false);
             if (gameEnd) {
                 break;
             }
 
-            if (computerCooldown > 0) {
-                computerCooldown = blockSpecialAbility(computerCooldown, computerCharacter, playerCharacter);
+            if (computerCharacter.getCooldown() > 0) {
+                blockSpecialAbility(computerCharacter, playerCharacter);
                 if (gameEnd) {
                     break;
                 }
             } else {
                 String randomisedComputerAction = String.valueOf(random.nextInt(1, 3));
-                computerCooldown = act(randomisedComputerAction, computerCharacter, playerCharacter, computerCooldown, true);
+                act(randomisedComputerAction, computerCharacter, playerCharacter, true);
                 if (gameEnd) {
                     break;
                 }
@@ -154,7 +152,7 @@ public class Game {
         gameOver(playerCharacter, computerCharacter);
     }
 
-    public int act(String chosenAction, Character attackingCharacter, Character defendingCharacter, int attackerCooldown, boolean secondAttack) {
+    public void act(String chosenAction, Character attackingCharacter, Character defendingCharacter, boolean secondAttack) {
         String againText = "";
         if (secondAttack) {
             againText = "again ";
@@ -201,7 +199,7 @@ public class Game {
                 defendingCharacter.setHp(computerHp);
             }
 
-            attackerCooldown = 2;
+            attackingCharacter.setCooldown(2);
         }
 
         if (defendingCharacter.getHp() == 0) {
@@ -213,11 +211,11 @@ public class Game {
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }
-
-        return attackerCooldown;
     }
 
-    public int blockSpecialAbility(int attackerCooldown, Character attackingCharacter, Character defendingCharacter) {
+    public void blockSpecialAbility(Character attackingCharacter, Character defendingCharacter) {
+        int attackerCooldown = attackingCharacter.getCooldown();
+
         String pluralS = "s";
         if (attackerCooldown == 1) {
             pluralS = "";
@@ -225,17 +223,16 @@ public class Game {
         System.out.println("Special ability is currently on a cooldown and can't be used\nthis turn (" +
                 attackerCooldown + " turn" + pluralS + " left until special ability can be used), so ");
 
-        attackerCooldown = act("1", attackingCharacter, defendingCharacter, attackerCooldown, true);
+        act("1", attackingCharacter, defendingCharacter, true);
 
         attackerCooldown--;
+        attackingCharacter.setCooldown(attackerCooldown);
 
         try {
             Thread.sleep(5000);
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }
-
-        return attackerCooldown;
     }
 
     public void gameOver(Character playerCharacter, Character computerCharacter){

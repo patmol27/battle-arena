@@ -8,17 +8,19 @@ public abstract class Character implements SpecialAbility {
     private String name;
     private int minimumDamage;
     private int maximumDamage;
+    private int cooldown;
 
 
-    public Character(int hp, String name, int minimumDamage, int maximumDamage ) {
+    public Character(int hp, String name, int minimumDamage, int maximumDamage, int cooldown) {
         this.hp = hp;
         this.name = name;
         this.minimumDamage = minimumDamage;
         this.maximumDamage = maximumDamage;
+        this.cooldown = cooldown;
 
     }
 
-    Random random = new Random();
+    private Random random = new Random();
 
     public int giveDamage(){
         int damage = random.nextInt(minimumDamage, maximumDamage + 1);
@@ -67,7 +69,15 @@ public abstract class Character implements SpecialAbility {
     public void setMaximumDamage(int maximumDamage) {
         this.maximumDamage = maximumDamage;
     }
-  
+
+    public int getCooldown() {
+        return cooldown;
+    }
+
+    public void setCooldown(int cooldown) {
+        this.cooldown = cooldown;
+    }
+
     @Override
     public abstract int specialAbility();
 
