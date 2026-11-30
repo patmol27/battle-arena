@@ -159,12 +159,12 @@ public class Game {
     }
 
     public int act(String chosenAction, Character attackingCharacter, Character defendingCharacter, int attackerCooldown) {
-        int sleepTime;
+        /*int sleepTime;
         if (attackerCooldown > 0) {
             sleepTime = 10_000;
         } else {
             sleepTime = 5000;
-        }
+        }*/
 
         if (chosenAction.equals("1")) {
             int damageByPlayer = attackingCharacter.giveDamage();
@@ -215,7 +215,7 @@ public class Game {
         }
 
         try {
-            Thread.sleep(sleepTime);
+            Thread.sleep(5000);
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }
@@ -234,6 +234,12 @@ public class Game {
         attackerCooldown = act("1", attackingCharacter, defendingCharacter, attackerCooldown);
 
         attackerCooldown--;
+
+        try {
+            Thread.sleep(5000);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
 
         return attackerCooldown;
     }
