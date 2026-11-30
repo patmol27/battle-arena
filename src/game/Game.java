@@ -5,9 +5,6 @@ import java.util.*;
 public class Game {
     private Scanner scanner = new Scanner(System.in);
     private Random random = new Random();
-    private boolean gameEnd = false;
-
-
 
     public void match() {
         CharacterCreation characterCreation = new CharacterCreation();
@@ -31,64 +28,48 @@ public class Game {
             throw new RuntimeException(e);
         }
 
-        while (true) {
-            System.out.println("--------------------");
-            System.out.println(playerCharacter.getName() + "'s turn!");
-            System.out.println("--------------------\n");
+        try {
+            while (true) {
+                System.out.println("--------------------");
+                System.out.println(playerCharacter.getName() + "'s turn!");
+                System.out.println("--------------------\n");
 
-            act("1", playerCharacter, computerCharacter, false);
-            if (gameEnd) {
-                break;
-            }
+                act("1", playerCharacter, computerCharacter, false);
 
-            if (playerCharacter.getCooldown() > 0) {
-                blockSpecialAbility(playerCharacter, computerCharacter);
-                if (gameEnd) {
-                    break;
-                }
-            } else {
-                while (true) {
-                    System.out.println("Choose an action. You can pick between:\n1. Attack\n2. Special ability\n" +
-                            "(3. Character information)");
-                    String chosenPlayerAction = scanner.nextLine();
-                    System.out.println("");
+                if (playerCharacter.getCooldown() > 0) {
+                    blockSpecialAbility(playerCharacter, computerCharacter);
+                } else {
+                    while (true) {
+                        System.out.println("Choose an action. You can pick between:\n1. Attack\n2. Special ability\n" +
+                                "(3. Character information)");
+                        String chosenPlayerAction = scanner.nextLine();
+                        System.out.println("");
 
-                    if (chosenPlayerAction.equals("1") || chosenPlayerAction.equals("2")) {
-                        act(chosenPlayerAction, playerCharacter, computerCharacter, true);
-                        break;
-                    } else {
-                        System.out.println("You didn't pick a valid action! Try again.");
+                        if (chosenPlayerAction.equals("1") || chosenPlayerAction.equals("2")) {
+                            act(chosenPlayerAction, playerCharacter, computerCharacter, true);
+                            break;
+                        } else {
+                            System.out.println("You didn't pick a valid action! Try again.");
+                        }
                     }
                 }
-                if (gameEnd) {
-                    break;
+
+                System.out.println("--------------------");
+                System.out.println(computerCharacter.getName() + "'s turn!");
+                System.out.println("--------------------\n");
+
+                act("1", computerCharacter, playerCharacter, false);
+
+                if (computerCharacter.getCooldown() > 0) {
+                    blockSpecialAbility(computerCharacter, playerCharacter);
+                } else {
+                    String randomisedComputerAction = String.valueOf(random.nextInt(1, 3));
+                    act(randomisedComputerAction, computerCharacter, playerCharacter, true);
                 }
             }
-
-            System.out.println("--------------------");
-            System.out.println(computerCharacter.getName() + "'s turn!");
-            System.out.println("--------------------\n");
-
-            act("1", computerCharacter, playerCharacter, false);
-            if (gameEnd) {
-                break;
-            }
-
-            if (computerCharacter.getCooldown() > 0) {
-                blockSpecialAbility(computerCharacter, playerCharacter);
-                if (gameEnd) {
-                    break;
-                }
-            } else {
-                String randomisedComputerAction = String.valueOf(random.nextInt(1, 3));
-                act(randomisedComputerAction, computerCharacter, playerCharacter, true);
-                if (gameEnd) {
-                    break;
-                }
-            }
+        } catch (RuntimeException e) {
+            gameOver(playerCharacter, computerCharacter);
         }
-
-        gameOver(playerCharacter, computerCharacter);
     }
 
     public void act(String chosenAction, Character attackingCharacter, Character defendingCharacter, boolean secondAttack) {
@@ -142,7 +123,7 @@ public class Game {
         }
 
         if (defendingCharacter.getHp() == 0) {
-            gameEnd = true;
+            throw new RuntimeException();
         }
 
         try {
