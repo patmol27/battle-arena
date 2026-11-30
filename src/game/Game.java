@@ -175,7 +175,7 @@ public class Game {
             int damageByPlayer = attackingCharacter.giveDamage();
             System.out.println(attackingCharacter.getName() + " (" +
                     attackingCharacter.getCharacterType().toString().toLowerCase() +
-                    ") attacks and deals " + damageByPlayer + " damage!");
+                    ") attacks again and deals " + damageByPlayer + " damage!");
 
             int computerHp = defendingCharacter.takeDamage(damageByPlayer);
             System.out.println(defendingCharacter.getName() + " (" +
@@ -229,13 +229,13 @@ public class Game {
     }
 
     public int blockSpecialAbility(int attackerCooldown, Character attackingCharacter, Character defendingCharacter) {
-        System.out.println("Special ability is currently on a cooldown and can't be used this turn, so " +
-                attackingCharacter.getName() + " attacks again!");
+        String pluralS = "s";
         if (attackerCooldown == 1) {
-            System.out.println("(" + attackerCooldown + " turn left until special ability can be used.)");
-        } else {
-            System.out.println("(" + attackerCooldown + " turns left until special ability can be used.)");
+            pluralS = "";
         }
+        System.out.println("Special ability is currently on a cooldown and can't be used\nthis turn (" +
+                attackerCooldown + " turn" + pluralS + " left until special ability can be used), so ");
+
         attackerCooldown = act("1", attackingCharacter, defendingCharacter, attackerCooldown);
 
         attackerCooldown--;
