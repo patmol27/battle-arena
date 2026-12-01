@@ -107,79 +107,83 @@ public class Game {
     }
 
     public void match() {
-        Character playerCharacter = setUpPlayerCharacter();
-        Character computerCharacter = setUpComputerCharacter();
+        CharacterCreation characterCreation = new CharacterCreation();
+        Character playerCharacter = characterCreation.setUpPlayerCharacter();
+        Character computerCharacter = characterCreation.setUpComputerCharacter();
 
         System.out.println("Your character: " + playerCharacter.getCharacterType().toString().toLowerCase() +
                 "\nThe computer's character: " +
                 computerCharacter.getCharacterType().toString().toLowerCase());
+        try {
+            Thread.sleep(3000);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
         System.out.println("\nEach character will start each turn by attacking.\n" +
                 "Then they will get to choose one additional\naction before their turn ends.\n");
         System.out.println("Let's begin the battle!\n");
+        try {
+            Thread.sleep(7500);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
 
-        while (true) {
-            System.out.println(playerCharacter.getName() + "'s turn!\n");
+        try {
+            while (true) {
+                System.out.println("--------------------");
+                System.out.println(playerCharacter.getName() + "'s turn!");
+                System.out.println("--------------------\n");
 
-            playerCooldown = act("1", playerCharacter, computerCharacter, playerCooldown);
-            if (gameEnd) {
-                break;
-            }
+                act("1", playerCharacter, computerCharacter, false);
 
-            if (playerCooldown > 0) {
-                playerCooldown = blockSpecialAbility(playerCooldown, playerCharacter, computerCharacter);
-                if (gameEnd) {
-                    break;
-                }
-            } else {
-                while (true) {
-                    System.out.println("Choose an action. You can pick between:\n1. Attack\n2. Special ability\n" +
-                            "(3. Character information)");
-                    String chosenPlayerAction = scanner.nextLine();
+                if (playerCharacter.getCooldown() > 0) {
+                    blockSpecialAbility(playerCharacter, computerCharacter);
+                } else {
+                    while (true) {
+                        System.out.println("Choose an action. You can pick between:\n1. Attack\n2. Special ability\n" +
+                                "(3. Character information)");
+                        String chosenPlayerAction = scanner.nextLine();
+                        System.out.println("");
 
-                    if (chosenPlayerAction.equals("1") || chosenPlayerAction.equals("2")) {
-                        playerCooldown = act(chosenPlayerAction, playerCharacter, computerCharacter, playerCooldown);
-                        break;
-                    } else {
-                        System.out.println("You didn't pick a valid action! Try again.");
+                        if (chosenPlayerAction.equals("1") || chosenPlayerAction.equals("2")) {
+                            act(chosenPlayerAction, playerCharacter, computerCharacter, true);
+                            break;
+                        } else {
+                            System.out.println("You didn't pick a valid action! Try again.");
+                        }
                     }
                 }
-                if (gameEnd) {
-                    break;
+
+                System.out.println("--------------------");
+                System.out.println(computerCharacter.getName() + "'s turn!");
+                System.out.println("--------------------\n");
+
+                act("1", computerCharacter, playerCharacter, false);
+
+                if (computerCharacter.getCooldown() > 0) {
+                    blockSpecialAbility(computerCharacter, playerCharacter);
+                } else {
+                    String randomisedComputerAction = String.valueOf(random.nextInt(1, 3));
+                    act(randomisedComputerAction, computerCharacter, playerCharacter, true);
                 }
             }
-
-            
-
-            System.out.println(computerCharacter.getName() + "'s turn!\n");
-
-            computerCooldown = act("1", computerCharacter, playerCharacter, computerCooldown);
-            if (gameEnd) {
-                break;
-            }
-
-            if (computerCooldown > 0) {
-                computerCooldown = blockSpecialAbility(computerCooldown, computerCharacter, playerCharacter);
-                if (gameEnd) {
-                    break;
-                }
-            } else {
-                String randomisedComputerAction = String.valueOf(random.nextInt(1, 3));
-                computerCooldown = act(randomisedComputerAction, computerCharacter, playerCharacter, computerCooldown);
-            }
+        } catch (RuntimeException e) {
+            gameOver(playerCharacter, computerCharacter);
+            BattleArenaClient.sendResult(winner);
         }
-        gameOver(playerCharacter,computerCharacter);
-        BattleArenaClient.sendResult(winner);
-
-
-
     }
 
-    public int act(String chosenAction, Character attackingCharacter, Character defendingCharacter, int attackerCooldown) {
+    public void act(String chosenAction, Character attackingCharacter, Character defendingCharacter, boolean secondAttack) {
+        String againText = "";
+        if (secondAttack) {
+            againText = "again ";
+        }
+
         if (chosenAction.equals("1")) {
             int damageByPlayer = attackingCharacter.giveDamage();
             System.out.println(attackingCharacter.getName() + " (" +
                     attackingCharacter.getCharacterType().toString().toLowerCase() +
-                    ") attacks and deals " + damageByPlayer + " damage!");
+                    ") attacks "+ againText + "and deals " + damageByPlayer + " damage!");
 
             int computerHp = defendingCharacter.takeDamage(damageByPlayer);
             System.out.println(defendingCharacter.getName() + " (" +
@@ -216,29 +220,49 @@ public class Game {
                 defendingCharacter.setHp(computerHp);
             }
 
-            attackerCooldown = 2;
+            attackingCharacter.setCooldown(2);
         }
 
         if (defendingCharacter.getHp() == 0) {
-            gameEnd = true;
+            throw new RuntimeException();
         }
 
-        return attackerCooldown;
+        try {
+            Thread.sleep(5000);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
     }
 
-    public int blockSpecialAbility(int attackerCooldown, Character attackingCharacter, Character defendingCharacter) {
-        System.out.println("Special ability is currently on a cooldown and can't be used this turn, so " +
-                attackingCharacter.getName() + " attacks again!");
+    public void blockSpecialAbility(Character attackingCharacter, Character defendingCharacter) {
+        int attackerCooldown = attackingCharacter.getCooldown();
+
+        String pluralS = "s";
         if (attackerCooldown == 1) {
-            System.out.println("(" + attackerCooldown + " turn left until special ability can be used.)");
-        } else {
-            System.out.println("(" + attackerCooldown + " turns left until special ability can be used.)");
+            pluralS = "";
         }
-        attackerCooldown = act("1", attackingCharacter, defendingCharacter, attackerCooldown);
+        System.out.println("Special ability is currently on a cooldown and can't be used\nthis turn (" +
+                attackerCooldown + " turn" + pluralS + " left until special ability can be used), so ");
+
+        act("1", attackingCharacter, defendingCharacter, true);
 
         attackerCooldown--;
+        attackingCharacter.setCooldown(attackerCooldown);
 
-        return attackerCooldown;
+        try {
+            Thread.sleep(5000);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public void gameOver(Character playerCharacter, Character computerCharacter){
+        if (playerCharacter.getHp() == 0) {
+            System.out.println("Game is over! " + computerCharacter.getName() + " has won with " + computerCharacter.getHp() + " HP remaining.");
+
+        } else if (computerCharacter.getHp() == 0) {
+            System.out.println("Game is over! " + playerCharacter.getName() + " has won with " + playerCharacter.getHp() + " HP remaining.");
+        }
     }
 
     public List showHistory() {

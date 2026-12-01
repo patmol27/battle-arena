@@ -12,7 +12,7 @@ public class Mage extends Character {
     private Random random = new Random();
 
     public Mage(String name) {
-        super(MAXIMUM_HP, name, MINIMUM_DAMAGE, MAXIMUM_DAMAGE);
+        super(MAXIMUM_HP, name, MINIMUM_DAMAGE, MAXIMUM_DAMAGE, 0);
     }
 
     @Override
