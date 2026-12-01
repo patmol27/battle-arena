@@ -36,8 +36,8 @@ public class Rogue extends Character{
     }
 
     @Override
-    public AlternateCharacter getCharacterType() {
-        return AlternateCharacter.ROGUE;
+    public CharacterType getCharacterType() {
+        return CharacterType.ROGUE;
     }
 
 

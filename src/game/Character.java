@@ -2,7 +2,7 @@ package game;
 
 import java.util.Random;
 
-public abstract class Character implements SpecialAbility {
+public abstract class Character implements CharacterUtility {
 
     private int hp;
     private String name;
@@ -82,5 +82,5 @@ public abstract class Character implements SpecialAbility {
     public abstract int specialAbility();
 
     @Override
-    public abstract AlternateCharacter getCharacterType();
+    public abstract CharacterType getCharacterType();
 }

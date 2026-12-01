@@ -45,7 +45,7 @@ public class Warrior extends Character {
     }
 
     @Override
-    public AlternateCharacter getCharacterType() {
-        return AlternateCharacter.WARRIOR;
+    public CharacterType getCharacterType() {
+        return CharacterType.WARRIOR;
     }
 }

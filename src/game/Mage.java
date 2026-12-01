@@ -30,7 +30,7 @@ public class Mage extends Character {
     }
 
     @Override
-    public AlternateCharacter getCharacterType() {
-        return AlternateCharacter.MAGE;
+    public CharacterType getCharacterType() {
+        return CharacterType.MAGE;
     }
 }

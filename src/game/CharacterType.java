@@ -1,6 +1,6 @@
 package game;
 
-public enum AlternateCharacter {
+public enum CharacterType {
     WARRIOR,
     MAGE,
     ROGUE
