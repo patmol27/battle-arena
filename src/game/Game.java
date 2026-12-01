@@ -7,6 +7,12 @@ public class Game {
     private Random random = new Random();
     //private int cooldown = 0;
     private boolean gameEnd = false;
+    private String winner;
+
+
+    public String getWinner() {
+        return winner;
+    }
 
     public Character setUpPlayerCharacter() {
         System.out.println("Enter your name.");
@@ -63,19 +69,25 @@ public class Game {
         return character;
     }
 
-    public boolean gameOver(Character player, Character computer){
-        if (player.getHp() <= 0) {
-            System.out.println("Game is over! " + computer.getName() +
-                    " have won with " + computer.getHp() + " remaining");
-            return true;
+    public void gameOver(Character player, Character computer){
 
-        } else if (computer.getHp() <= 0) {
-            System.out.println("Game is over! " + player.getName() +
-                    " have won with " + player.getHp() + " remaining");
-            return true;
+
+
+        if (player.getHp() == 0) {
+            winner = "Game is over! " + computer.getName() + " have won with " + computer.getHp() + " remaining";
+            //"Game is over! " + computer.getName() + " have won with " + computer.getHp() + " remaining";
+            System.out.println(winner);
+
+            //System.out.println("Game is over! " + computer.getName() + " have won with " + computer.getHp() + " remaining");
+
+        } else if (computer.getHp() == 0) {
+           // System.out.println("Game is over! " + player.getName() + " have won with " + player.getHp() + " remaining");
+            winner = "Game is over! " + player.getName() + " have won with " + player.getHp() + " remaining";
+            System.out.println(winner);
         }
 
-        return false;
+
+
     }
 
     public void match() {
@@ -108,9 +120,7 @@ public class Game {
                 break;
             }
 
-            if (gameOver(playerCharacter,computerCharacter)){
-                break;
-            }
+
             act("1", computerCharacter, playerCharacter);
             if (gameEnd) {
                 break;
@@ -122,13 +132,11 @@ public class Game {
             act(randomisedComputerAction, computerCharacter, playerCharacter);
 
         }
+        gameOver(playerCharacter,computerCharacter);
+        BattleArenaClient.sendResult(winner);
 
-        if (playerCharacter.getHp() == 0) {
-            System.out.println("Game is over! " + computerCharacter.getName() + " have won with " + computerCharacter.getHp() + " remaining");
 
-        } else if (computerCharacter.getHp() == 0) {
-            System.out.println("Game is over! " + playerCharacter.getName() + " have won with " + playerCharacter.getHp() + " remaining");
-        }
+
     }
 
     public void act(String chosenAction, Character attackingCharacter, Character defendingCharacter) {
