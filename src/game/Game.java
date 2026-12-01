@@ -25,15 +25,21 @@ public class Game {
 
         while (true) {
             System.out.println("Choose a character. The characters are:\n1. Warrior\n2. Mage\n3. Rogue\n" +
-                    "----------\n4. Character information");
+                    "----------\n4. Character information\n5. Show match history\n6. Clear match history");
             String playerCharacter = scanner.nextLine();
 
             if (playerCharacter.trim().equals("4")) {
                 CharacterStats characterStats = new CharacterStats();
                 characterStats.showStats();
                 continue;
-            }
-            else if (!playerCharacter.trim().equalsIgnoreCase("Warrior") &&
+            } else if (playerCharacter.trim().equals("5")) {
+                List historyList = showHistory();
+                continue;
+            } else if (playerCharacter.trim().equals("6")) {
+                List historyList = showHistory();
+                clearHistory(historyList);
+                continue;
+            } else if (!playerCharacter.trim().equalsIgnoreCase("Warrior") &&
                     !playerCharacter.trim().equalsIgnoreCase("Mage") &&
                     !playerCharacter.trim().equalsIgnoreCase("Rogue") &&
                     !playerCharacter.trim().equals("1") &&
@@ -253,5 +259,7 @@ public class Game {
         return historyList;
     }
 
-
+    public void clearHistory(List historyList) {
+        historyList.clear();
+    }
 }
