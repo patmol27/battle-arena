@@ -18,7 +18,7 @@ public class CharacterCreation {
 
         while (true) {
             System.out.println("Choose a character. The characters are:\n1. Warrior\n2. Mage\n3. Rogue\n" +
-                    "----------\n4. Character information");
+                    "----------\n4. Character information\n5. Show match history\n6. Clear match history");
             String playerCharacter = scanner.nextLine();
             System.out.println("");
 
@@ -26,8 +26,16 @@ public class CharacterCreation {
                 CharacterStats characterStats = new CharacterStats();
                 characterStats.showStats();
                 continue;
-            }
-            else if (!playerCharacter.trim().equalsIgnoreCase("Warrior") &&
+            } else if (playerCharacter.trim().equals("5")) {
+                Game game = new Game();
+                List historyList = game.showHistory();
+                continue;
+            } else if (playerCharacter.trim().equals("6")) {
+                Game game = new Game();
+                List historyList = game.showHistory();
+                game.clearHistory(historyList);
+                continue;
+            } else if (!playerCharacter.trim().equalsIgnoreCase("Warrior") &&
                     !playerCharacter.trim().equalsIgnoreCase("Mage") &&
                     !playerCharacter.trim().equalsIgnoreCase("Rogue") &&
                     !playerCharacter.trim().equals("1") &&
