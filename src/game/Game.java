@@ -115,12 +115,12 @@ public class Game {
 
         } else if (chosenAction.equals("2")) {
             int specialAbilityResult = attackingCharacter.specialAbility();
-            if (attackingCharacter.getCharacterType().equals(AlternateCharacter.WARRIOR)) {
+            if (attackingCharacter.getCharacterType().equals(CharacterType.WARRIOR)) {
                 System.out.println(attackingCharacter.getName() + " (" +
                         attackingCharacter.getCharacterType().toString().toLowerCase() +
                         ") uses shield!\n");
 
-            } else if (attackingCharacter.getCharacterType().equals(AlternateCharacter.MAGE)) {
+            } else if (attackingCharacter.getCharacterType().equals(CharacterType.MAGE)) {
                 int playerHealingAmount = specialAbilityResult;
                 System.out.println(attackingCharacter.getName() + " (" +
                         attackingCharacter.getCharacterType().toString().toLowerCase() +
@@ -129,7 +129,7 @@ public class Game {
                         attackingCharacter.getCharacterType().toString().toLowerCase() +
                         ") is currently at " + attackingCharacter.getHp() + " HP.\n");
 
-            } else if (attackingCharacter.getCharacterType().equals(AlternateCharacter.ROGUE)) {
+            } else if (attackingCharacter.getCharacterType().equals(CharacterType.ROGUE)) {
                 int specialAbilityDamage = specialAbilityResult;
                 System.out.println(attackingCharacter.getName() + " (" +
                         attackingCharacter.getCharacterType().toString().toLowerCase() +
