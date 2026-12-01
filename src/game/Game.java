@@ -14,7 +14,7 @@ public class Game {
         return winner;
     }
 
-    public void gameOver(Character player, Character computer){
+    public void gameOver(Character player, Character computer) {
         if (player.getHp() == 0) {
             winner = "Game is over! " + computer.getName() + " have won with " + computer.getHp() + " remaining";
             System.out.println(winner);
@@ -60,13 +60,16 @@ public class Game {
                 } else {
                     while (true) {
                         System.out.println("Choose an action. You can pick between:\n1. Attack\n2. Special ability\n" +
-                                "(3. Character information)");
+                                "----------\n3. Character information");
                         String chosenPlayerAction = scanner.nextLine();
                         System.out.println("");
 
                         if (chosenPlayerAction.equals("1") || chosenPlayerAction.equals("2")) {
                             act(chosenPlayerAction, playerCharacter, computerCharacter, true);
                             break;
+                        } else if (chosenPlayerAction.trim().equals("3")) {
+                            CharacterStats characterStats = new CharacterStats();
+                            characterStats.showStats();
                         } else {
                             System.out.println("You didn't pick a valid action! Try again.");
                         }
@@ -102,7 +105,7 @@ public class Game {
             int damageByPlayer = attackingCharacter.giveDamage();
             System.out.println(attackingCharacter.getName() + " (" +
                     attackingCharacter.getCharacterType().toString().toLowerCase() +
-                    ") attacks "+ againText + "and deals " + damageByPlayer + " damage!");
+                    ") attacks " + againText + "and deals " + damageByPlayer + " damage!");
 
             int computerHp = defendingCharacter.takeDamage(damageByPlayer);
             System.out.println(defendingCharacter.getName() + " (" +
