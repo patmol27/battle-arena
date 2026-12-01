@@ -64,7 +64,7 @@ public class Game {
                         String chosenPlayerAction = scanner.nextLine();
                         System.out.println("");
 
-                        if (chosenPlayerAction.equals("1") || chosenPlayerAction.equals("2")) {
+                        if (chosenPlayerAction.trim().equals("1") || chosenPlayerAction.trim().equals("2")) {
                             act(chosenPlayerAction, playerCharacter, computerCharacter, true);
                             break;
                         } else if (chosenPlayerAction.trim().equals("3")) {
