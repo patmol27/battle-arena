@@ -184,7 +184,7 @@ public class Game {
         }
     }
 
-    public List showHistory() {
+    public List<String> showHistory() {
         File textFile = new File("GameResult.txt");
 
         List<String> historyList = new ArrayList<>();

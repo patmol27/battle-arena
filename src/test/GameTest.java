@@ -16,9 +16,9 @@ public class GameTest {
     @Test
     void showHistoryShouldShowMatchHistory() {
         Game game = new Game();
-        List realHistoryList = game.showHistory();
+        List<String> realHistoryList = game.showHistory();
 
-        List expectedHistoryList = new ArrayList<>();
+        List<String> expectedHistoryList = new ArrayList<>();
 
         File textFile = new File("GameResult.txt");
 
