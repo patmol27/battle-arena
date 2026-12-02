@@ -195,6 +195,8 @@ public class Game {
             throw new RuntimeException(e);
         }
 
+        System.out.println("");
+
         return historyList;
     }
 
