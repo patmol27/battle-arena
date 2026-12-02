@@ -1,6 +1,6 @@
 package test;
 
-import game.Game;
+import game.History;
 import org.junit.jupiter.api.Test;
 
 import java.io.File;
@@ -11,12 +11,12 @@ import java.util.Scanner;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-public class GameTest {
+public class HistoryTest {
 
     @Test
     void showHistoryShouldShowMatchHistory() {
-        Game game = new Game();
-        List realHistoryList = game.showHistory();
+        History history = new History();
+        List realHistoryList = history.showHistory();
 
         List expectedHistoryList = new ArrayList<>();
 

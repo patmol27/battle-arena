@@ -143,26 +143,4 @@ public class Game {
             throw new RuntimeException(e);
         }
     }
-
-    public List showHistory() {
-        File textFile = new File("GameResult.txt");
-
-        List<String> historyList = new ArrayList<>();
-
-        try (Scanner scanner = new Scanner(textFile)) {
-            while (scanner.hasNextLine()) {
-                String historyLine = scanner.nextLine();
-                historyList.add(historyLine);
-                System.out.println(historyLine);
-            }
-        } catch (FileNotFoundException e) {
-            throw new RuntimeException(e);
-        }
-
-        return historyList;
-    }
-
-    public void clearHistory(List historyList) {
-        historyList.clear();
-    }
 }
