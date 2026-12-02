@@ -21,7 +21,7 @@ public class CharacterStats {
         System.out.println("3. Rogue");
         System.out.println("HP: 95");
         System.out.println("Weapon: Daggers | Damage: 10-20");
-        System.out.println("Special Ability: Critical Strike");
+        System.out.println("Special Ability: Eviscerate");
         System.out.println("Has an 80% chance of landing a critical strike dealing double damage.");
 
         System.out.println();
