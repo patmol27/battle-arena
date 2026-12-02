@@ -48,46 +48,12 @@ public class Game {
         }
 
         try {
+            MatchTurn matchTurn = new MatchTurn();
+
             while (true) {
-                System.out.println("--------------------");
-                System.out.println(playerCharacter.getName() + "'s turn!");
-                System.out.println("--------------------\n");
+                matchTurn.playerTurn(playerCharacter, computerCharacter, scanner);
 
-                act("1", playerCharacter, computerCharacter, false);
-
-                if (playerCharacter.getCooldown() > 0) {
-                    blockSpecialAbility(playerCharacter, computerCharacter);
-                } else {
-                    while (true) {
-                        System.out.println("Choose an action. You can pick between:\n1. Attack\n2. Special ability\n" +
-                                "----------\n3. Character information");
-                        String chosenPlayerAction = scanner.nextLine();
-                        System.out.println("");
-
-                        if (chosenPlayerAction.trim().equals("1") || chosenPlayerAction.trim().equals("2")) {
-                            act(chosenPlayerAction, playerCharacter, computerCharacter, true);
-                            break;
-                        } else if (chosenPlayerAction.trim().equals("3")) {
-                            CharacterStats characterStats = new CharacterStats();
-                            characterStats.showStats();
-                        } else {
-                            System.out.println("You didn't pick a valid action! Try again.");
-                        }
-                    }
-                }
-
-                System.out.println("--------------------");
-                System.out.println(computerCharacter.getName() + "'s turn!");
-                System.out.println("--------------------\n");
-
-                act("1", computerCharacter, playerCharacter, false);
-
-                if (computerCharacter.getCooldown() > 0) {
-                    blockSpecialAbility(computerCharacter, playerCharacter);
-                } else {
-                    String randomisedComputerAction = String.valueOf(random.nextInt(1, 3));
-                    act(randomisedComputerAction, computerCharacter, playerCharacter, true);
-                }
+                matchTurn.computerTurn(computerCharacter, playerCharacter, random);
             }
         } catch (RuntimeException e) {
             gameOver(playerCharacter, computerCharacter);
