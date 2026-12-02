@@ -4,17 +4,17 @@ import java.util.Random;
 import java.util.Scanner;
 
 public class MatchTurn {
-    private Game game = new Game();
+    private Action action = new Action();
 
     public void playerTurn(Character playerCharacter, Character computerCharacter, Scanner scanner) {
         System.out.println("--------------------");
         System.out.println(playerCharacter.getName() + "'s turn!");
         System.out.println("--------------------\n");
 
-        game.act("1", playerCharacter, computerCharacter, false);
+        action.act("1", playerCharacter, computerCharacter, false);
 
         if (playerCharacter.getCooldown() > 0) {
-            game.blockSpecialAbility(playerCharacter, computerCharacter);
+            action.blockSpecialAbility(playerCharacter, computerCharacter);
         } else {
             while (true) {
                 System.out.println("Choose an action. You can pick between:\n1. Attack\n2. Special ability\n" +
@@ -23,7 +23,7 @@ public class MatchTurn {
                 System.out.println("");
 
                 if (chosenPlayerAction.trim().equals("1") || chosenPlayerAction.trim().equals("2")) {
-                    game.act(chosenPlayerAction, playerCharacter, computerCharacter, true);
+                    action.act(chosenPlayerAction, playerCharacter, computerCharacter, true);
                     break;
                 } else if (chosenPlayerAction.trim().equals("3")) {
                     CharacterStats characterStats = new CharacterStats();
@@ -40,13 +40,13 @@ public class MatchTurn {
         System.out.println(computerCharacter.getName() + "'s turn!");
         System.out.println("--------------------\n");
 
-        game.act("1", computerCharacter, playerCharacter, false);
+        action.act("1", computerCharacter, playerCharacter, false);
 
         if (computerCharacter.getCooldown() > 0) {
-            game.blockSpecialAbility(computerCharacter, playerCharacter);
+            action.blockSpecialAbility(computerCharacter, playerCharacter);
         } else {
             String randomisedComputerAction = String.valueOf(random.nextInt(1, 3));
-            game.act(randomisedComputerAction, computerCharacter, playerCharacter, true);
+            action.act(randomisedComputerAction, computerCharacter, playerCharacter, true);
         }
     }
 }
