@@ -40,7 +40,7 @@ public class Warrior extends Character {
 
     public int specialAbility() {
         useShield();
-        //takeDamage();
+
         return 0;
     }
 
