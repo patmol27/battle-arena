@@ -20,7 +20,7 @@ public class Rogue extends Character{
     @Override
     public int specialAbility() {
         int damage = giveDamage();
-        System.out.println(super.getName() + " (rogue) uses special abillity!");
+        System.out.println(super.getName() + " (rogue) uses Eviscerate!");
 
         if (random.nextInt(100) < 80) {
             damage = damage *2;
@@ -29,7 +29,7 @@ public class Rogue extends Character{
 
             System.out.println("Critical Strike!");
         }else {
-            System.out.println("Abillity missed.");
+            System.out.println("Ability missed.");
         }
         return damage;
 
