@@ -1,3 +1,6 @@
 Game is over! g have won with 21 remaining
 Game is over! Computer have won with 0 remaining
 Game is over! ggregr have won with 3 remaining
+Computer has won with 0 HP remaining.
+Computer has won with 14 HP remaining
+dddd has won with 14 HP remaining
