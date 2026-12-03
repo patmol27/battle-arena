@@ -32,7 +32,7 @@ public class CharacterCreation {
                 continue;
             } else if (playerCharacter.trim().equals("6")) {
                 History history = new History();
-                history.clearHistory(historyList);
+                history.clearHistory();
                 continue;
             } else if (!playerCharacter.trim().equalsIgnoreCase("Warrior") &&
                     !playerCharacter.trim().equalsIgnoreCase("Mage") &&
