@@ -2,6 +2,10 @@ package game;
 
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
 import java.util.*;
 
 public class Game {
@@ -180,7 +184,7 @@ public class Game {
         }
     }
 
-    public List showHistory() {
+    public List<String> showHistory() {
         File textFile = new File("GameResult.txt");
 
         List<String> historyList = new ArrayList<>();
@@ -200,7 +204,11 @@ public class Game {
         return historyList;
     }
 
-    public void clearHistory(List historyList) {
-        historyList.clear();
+    public void clearHistory() {
+        try {
+            Files.newBufferedWriter(Path.of("GameResult.txt"), StandardOpenOption.TRUNCATE_EXISTING);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 }
