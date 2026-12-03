@@ -19,15 +19,16 @@ public class Game {
     }
 
     public void gameOver(Character player, Character computer) {
-        if (player.getHp() == 0) {
-            winner = computer.getName() + " has won with " + computer.getHp() + " HP remaining.";
-            System.out.println("Game is over! " + winner);
-            System.out.println("");
-
-        } else if (computer.getHp() == 0) {
-            winner = player.getName() + " has won with " + player.getHp() + " HP remaining.";
-            System.out.println("Game is over! " + winner);
-            System.out.println("");
+        Character winnerCharacter = null;
+        if (player.getHp() == 0){
+            winnerCharacter = computer;
+        }else if (computer.getHp() == 0){
+            winnerCharacter = player;
+        }
+        if (winnerCharacter != null){
+            winner = winnerCharacter.getName() + " has won with " + winnerCharacter.getHp() + " HP remaining";
+            System.out.println("Game is over " + winner);
+            System.out.println();
         }
     }
 
