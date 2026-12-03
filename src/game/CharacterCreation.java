@@ -27,12 +27,12 @@ public class CharacterCreation {
                 characterStats.showStats();
                 continue;
             } else if (playerCharacter.trim().equals("5")) {
-                Game game = new Game();
-                game.showHistory();
+                History history = new History();
+                history.showHistory();
                 continue;
             } else if (playerCharacter.trim().equals("6")) {
-                Game game = new Game();
-                game.clearHistory();
+                History history = new History();
+                history.clearHistory(historyList);
                 continue;
             } else if (!playerCharacter.trim().equalsIgnoreCase("Warrior") &&
                     !playerCharacter.trim().equalsIgnoreCase("Mage") &&
