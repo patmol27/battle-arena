@@ -13,11 +13,6 @@ public class Game {
     private Random random = new Random();
     private String winner;
 
-
-    public String getWinner() {
-        return winner;
-    }
-
     public void gameOver(Character player, Character computer) {
         Character winnerCharacter = null;
         if (player.getHp() == 0){

@@ -49,27 +49,6 @@ public abstract class Character implements CharacterUtility {
         return name;
     }
 
-    public void setName(String name) {
-
-        this.name = name;
-    }
-
-    public int getMinimumDamage() {
-        return minimumDamage;
-    }
-
-    public void setMinimumDamage(int minimumDamage) {
-        this.minimumDamage = minimumDamage;
-    }
-
-    public int getMaximumDamage() {
-        return maximumDamage;
-    }
-
-    public void setMaximumDamage(int maximumDamage) {
-        this.maximumDamage = maximumDamage;
-    }
-
     public int getCooldown() {
         return cooldown;
     }
